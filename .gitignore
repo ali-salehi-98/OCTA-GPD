@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Clinical & OCTA Data (NEVER commit patient data or raw images)
+data/
+raw_image/
+GPD/
+outputs/
+*.tif
+*.tiff
+*.png
+*.jpg
+*.jpeg
+*.csv
+*.xlsx
+*.xls
+
+# Archives & Documents
+*.zip
+*.rar
+*.7z
+*.docx
+*.pdf
+~$*
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OCTA-GPD | Axial-Length-Corrected Gap Per Density Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --accent-soft: #e0f2fe;
+      --teal: #0d9488;
+      --amber: #d97706;
+      --code-bg: #0f172a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero */
+    header.hero {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 64px 0 48px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      margin-bottom: 16px;
+      letter-spacing: 0.02em;
+    }
+    h1 {
+      font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+      line-height: 1.2;
+      margin: 0 auto 16px;
+      max-width: 820px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .authors {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .authors strong { color: var(--text); font-weight: 600; }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+    .btn:hover {
+      text-decoration: none;
+      border-color: #cbd5e1;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn.primary:hover { background: var(--accent-dark); }
+
+    /* Sections */
+    main { padding: 48px 0 72px; }
+    section { margin-bottom: 52px; }
+    h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin: 0 0 16px;
+      letter-spacing: -0.01em;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 8px;
+    }
+    p { margin: 0 0 14px; color: var(--muted); }
+    p strong { color: var(--text); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .metric-box h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    .formula {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: var(--text);
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+
+    /* SVG figures */
+    .figure-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+    .figure-wrap svg {
+      width: 100%;
+      height: auto;
+      max-width: 880px;
+    }
+    .caption {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 12px;
+      text-align: left;
+    }
+
+    /* Privacy notice */
+    .notice {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid var(--amber);
+      border-radius: 8px;
+      padding: 16px 18px;
+      color: #78350f;
+      font-size: 0.92rem;
+    }
+
+    /* BibTeX */
+    .bibtex-wrap { position: relative; }
+    pre.bibtex {
+      margin: 0;
+      background: var(--code-bg);
+      color: #e2e8f0;
+      padding: 18px 20px;
+      border-radius: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      overflow-x: auto;
+      line-height: 1.55;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+    }
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <span class="badge">Manuscript in Preparation &middot; Open-Source Research Code</span>
+      <h1>OCTA-GPD: Axial-Length-Corrected Gap Per Density Analysis via Euclidean Distance Transform</h1>
+      <div class="authors">
+        <strong>Ali Salehi</strong><br />
+        <span>Quantitative Retinal Vascular Non-Perfusion Analysis in OCTA</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn primary" href="https://github.com/ali-salehi-98/OCTA-GPD" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          Code on GitHub
+        </a>
+        <a class="btn" href="#pipeline">Pipeline Diagram</a>
+        <a class="btn" href="#method">Methodology</a>
+        <a class="btn" href="#citation">BibTeX</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="abstract">
+      <h2>Abstract</h2>
+      <div class="card">
+        <p>
+          <strong>Gap Per Density (GPD)</strong> quantifies retinal capillary non-perfusion in Optical Coherence Tomography Angiography (OCTA) by measuring the proportion of inter-capillary pixels located farther than a physical distance threshold from the nearest segmented vessel. Conventional morphological dilation rounds pixel radii to integers, which masks subtle magnification differences caused by individual variations in ocular <strong>Axial Length (AL)</strong>.
+        </p>
+        <p>
+          This toolkit implements an <strong>exact Euclidean Distance Transform</strong> pipeline paired with <strong>Modified Bennett–Littmann</strong> scaling across both Superficial (SCP) and Deep (DCP) Capillary Plexuses, enabling sub-pixel-accurate comparison between uncorrected and axial-length-corrected GPD across foveal, parafoveal, and total macular regions.
+        </p>
+      </div>
+    </section>
+
+    <section id="pipeline">
+      <h2>Processing Pipeline (Schematic)</h2>
+      <div class="figure-wrap">
+        <svg viewBox="0 0 880 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="OCTA GPD Processing Pipeline">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+            </marker>
+          </defs>
+          <!-- Step 1 -->
+          <rect x="10" y="25" width="145" height="150" rx="10" fill="#0f172a" stroke="#334155" />
+          <path d="M30 55 Q60 80 95 60 T135 90 M35 120 Q80 95 130 135 M65 45 L75 140 M105 45 L95 138" stroke="#e2e8f0" stroke-width="2" fill="none" />
+          <text x="82" y="162" fill="#f8fafc" font-size="11" font-weight="600" text-anchor="middle">1. Binary Vessels</text>
+
+          <line x1="160" y1="100" x2="184" y2="100" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
+
+          <!-- Step 2 -->
+          <rect x="190" y="25" width="145" height="150" rx="10" fill="#0f172a" stroke="#334155" />
+          <path d="M210 55 Q240 80 275 60 T315 90 M215 120 Q260 95 310 135" stroke="#94a3b8" stroke-width="2" fill="none" />
+          <ellipse cx="262" cy="95" rx="22" ry="18" fill="#0f172a" stroke="#06b6d4" stroke-width="2" />
+          <circle cx="262" cy="95" r="3" fill="#06b6d4" />
+          <text x="262" y="162" fill="#f8fafc" font-size="11" font-weight="600" text-anchor="middle">2. FAZ &amp; Centroid</text>
+
+          <line x1="340" y1="100" x2="364" y2="100" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
+
+          <!-- Step 3 -->
+          <rect x="370" y="25" width="145" height="150" rx="10" fill="#0f172a" stroke="#334155" />
+          <circle cx="442" cy="95" r="46" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3" />
+          <circle cx="442" cy="95" r="27" fill="rgba(16,185,129,0.14)" stroke="#34d399" stroke-width="1.5" />
+          <ellipse cx="442" cy="95" rx="12" ry="10" fill="#0f172a" stroke="#06b6d4" stroke-width="1.5" />
+          <text x="442" y="162" fill="#f8fafc" font-size="11" font-weight="600" text-anchor="middle">3. Scaled Regions</text>
+
+          <line x1="520" y1="100" x2="544" y2="100" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
+
+          <!-- Step 4 -->
+          <rect x="550" y="25" width="145" height="150" rx="10" fill="#0f172a" stroke="#334155" />
+          <circle cx="622" cy="95" r="44" fill="rgba(249,115,22,0.18)" stroke="#38bdf8" stroke-width="1.2" />
+          <path d="M575 65 Q610 90 650 70 M580 120 Q625 100 665 130" stroke="#f8fafc" stroke-width="2" fill="none" />
+          <circle cx="600" cy="88" r="7" fill="#f97316" opacity="0.85" />
+          <circle cx="642" cy="108" r="9" fill="#f97316" opacity="0.85" />
+          <text x="622" y="162" fill="#f8fafc" font-size="11" font-weight="600" text-anchor="middle">4. Distance Transform</text>
+
+          <line x1="700" y1="100" x2="724" y2="100" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
+
+          <!-- Step 5 -->
+          <rect x="730" y="25" width="140" height="150" rx="10" fill="#f8fafc" stroke="#cbd5e1" />
+          <text x="800" y="55" fill="#0f172a" font-size="11" font-weight="700" text-anchor="middle">GPD Output (CSV)</text>
+          <text x="745" y="80" fill="#334155" font-size="10" font-family="JetBrains Mono, monospace">T = 20, 30, 40 µm</text>
+          <text x="745" y="100" fill="#0284c7" font-size="10" font-family="JetBrains Mono, monospace">GPD_uncorr</text>
+          <text x="745" y="118" fill="#0d9488" font-size="10" font-family="JetBrains Mono, monospace">GPD_corr (BL)</text>
+          <text x="745" y="136" fill="#d97706" font-size="10" font-family="JetBrains Mono, monospace">Delta = Corr-Unc</text>
+          <text x="800" y="162" fill="#475569" font-size="10" font-weight="600" text-anchor="middle">5. SCP &amp; DCP Metrics</text>
+        </svg>
+        <p class="caption">
+          <strong>Figure 1.</strong> Schematic overview of the GPD computation pipeline. Binary vessel masks (320&times;320 px, 3&times;3 mm) have the FAZ removed, are partitioned into foveal (1.5 mm) and parafoveal (1.5–2.5 mm) regions centered on the FAZ centroid, and are evaluated against exact floating-point Euclidean distance thresholds.
+        </p>
+      </div>
+    </section>
+
+    <section id="method">
+      <h2>Methodology</h2>
+      <div class="grid-2">
+        <div class="card metric-box">
+          <h3>Exact Euclidean Distance Transform</h3>
+          <p>
+            Standard morphological dilation rounds threshold radii to integer pixels (e.g., both <code>3.20 px</code> and <code>2.99 px</code> round to <code>3 px</code>), erasing axial-length correction effects. Using <code>cv2.distanceTransform</code> preserves continuous floating-point distances:
+          </p>
+          <div class="formula">gap_mask = (dist_map &gt; threshold_px) &amp; region<br />GPD = sum(gap_mask) / sum(region)</div>
+        </div>
+        <div class="card metric-box">
+          <h3>Modified Bennett–Littmann Scaling</h3>
+          <p>
+            For each eye with axial length <strong>AL</strong> (mm) and device magnification <strong>q = 3.38</strong>, the retinal scaling factor <strong>f</strong> adjusts both region diameters and distance thresholds (20, 30, 40 &micro;m):
+          </p>
+          <div class="formula">p = 0.01306 &times; (AL &minus; 1.82)<br />f = p &times; 3.38<br />threshold_corr_px = threshold_mm &times; f &times; (320 / 3.0)</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <h2>Data Availability &amp; Ethics</h2>
+      <div class="notice">
+        <strong>Clinical Data Excluded:</strong> All retinal OCTA scans, binary masks, and patient identifiers belong to the collaborating clinical ophthalmology team and are strictly excluded from this public repository. Only the open-source analysis and figure-generation scripts are provided here.
+      </div>
+    </section>
+
+    <section id="citation">
+      <h2>Citation</h2>
+      <div class="bibtex-wrap">
+        <button class="copy-btn" onclick="copyBibtex(this)">Copy</button>
+        <pre class="bibtex" id="bibtex-code">@misc{salehi2026octagpd,
+  author       = {Salehi, Ali},
+  title        = {OCTA-GPD: Axial-Length-Corrected Gap Per Density Analysis via Euclidean Distance Transform},
+  year         = {2026},
+  howpublished = {\url{https://github.com/ali-salehi-98/OCTA-GPD}},
+  note         = {Manuscript in preparation}
+}</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Ali Salehi &middot; Released under the MIT License &middot;
+      <a href="https://github.com/ali-salehi-98/OCTA-GPD" target="_blank" rel="noopener">GitHub Repository</a>
+    </div>
+  </footer>
+
+  <script>
+    function copyBibtex(btn) {
+      const text = document.getElementById('bibtex-code').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = 'Copied!';
+        setTimeout(() => (btn.textContent = 'Copy'), 1800);
+      });
+    }
+  </script>
+</body>
+</html>
