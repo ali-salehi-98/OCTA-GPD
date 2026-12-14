@@ -3,7 +3,6 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
 [![Project Page](https://img.shields.io/badge/Project%20Page-GitHub%20Pages-0ea5e9.svg)](https://ali-salehi-98.github.io/OCTA-GPD/)
-[![Status](https://img.shields.io/badge/Manuscript-In%20Preparation-amber.svg)](#citation)
 
 Quantitative analysis and visualization toolkit for computing **Gap Per Density (GPD)** in **Optical Coherence Tomography Angiography (OCTA)** images using an **exact Euclidean Distance Transform** and **Modified Bennett–Littmann axial length magnification correction**.
 
@@ -100,20 +99,4 @@ python src/visualize_pipeline.py
 # 3×6 circular comparison panel across Control / NoDR / NPDR (SCP & DCP)
 # Note: update PATIENTS in src/visualize_panel.py with your local de-identified IDs
 python src/visualize_panel.py
-```
-
----
-
-## Citation
-
-> *Manuscript in preparation.* If you find this codebase useful in your research, please check back for the published paper reference or cite this repository:
-
-```bibtex
-@misc{salehi2026octagpd,
-  author       = {Salehi, Ali},
-  title        = {OCTA-GPD: Axial-Length-Corrected Gap Per Density Analysis via Euclidean Distance Transform},
-  year         = {2026},
-  howpublished = {\url{https://github.com/ali-salehi-98/OCTA-GPD}},
-  note         = {Manuscript in preparation}
-}
 ```

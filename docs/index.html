@@ -215,10 +215,9 @@
 <body>
   <header class="hero">
     <div class="container">
-      <span class="badge">Manuscript in Preparation &middot; Open-Source Research Code</span>
+      <span class="badge">Open-Source Research Toolkit</span>
       <h1>OCTA-GPD: Axial-Length-Corrected Gap Per Density Analysis via Euclidean Distance Transform</h1>
       <div class="authors">
-        <strong>Ali Salehi</strong><br />
         <span>Quantitative Retinal Vascular Non-Perfusion Analysis in OCTA</span>
       </div>
       <div class="cta-row">
@@ -228,7 +227,6 @@
         </a>
         <a class="btn" href="#pipeline">Pipeline Diagram</a>
         <a class="btn" href="#method">Methodology</a>
-        <a class="btn" href="#citation">BibTeX</a>
       </div>
     </div>
   </header>
@@ -332,36 +330,13 @@
       </div>
     </section>
 
-    <section id="citation">
-      <h2>Citation</h2>
-      <div class="bibtex-wrap">
-        <button class="copy-btn" onclick="copyBibtex(this)">Copy</button>
-        <pre class="bibtex" id="bibtex-code">@misc{salehi2026octagpd,
-  author       = {Salehi, Ali},
-  title        = {OCTA-GPD: Axial-Length-Corrected Gap Per Density Analysis via Euclidean Distance Transform},
-  year         = {2026},
-  howpublished = {\url{https://github.com/ali-salehi-98/OCTA-GPD}},
-  note         = {Manuscript in preparation}
-}</pre>
-      </div>
-    </section>
   </main>
 
   <footer>
     <div class="container">
-      &copy; 2026 Ali Salehi &middot; Released under the MIT License &middot;
+      OCTA-GPD &middot; Released under the MIT License &middot;
       <a href="https://github.com/ali-salehi-98/OCTA-GPD" target="_blank" rel="noopener">GitHub Repository</a>
     </div>
   </footer>
-
-  <script>
-    function copyBibtex(btn) {
-      const text = document.getElementById('bibtex-code').innerText;
-      navigator.clipboard.writeText(text).then(() => {
-        btn.textContent = 'Copied!';
-        setTimeout(() => (btn.textContent = 'Copy'), 1800);
-      });
-    }
-  </script>
 </body>
 </html>
