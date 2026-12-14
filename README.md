@@ -32,13 +32,13 @@ $$\text{GPD} = \frac{\sum \big[(\text{dist\_map} > T_{\text{px}}) \cap \text{reg
    Instead of morphological dilation with integer-rounded structuring elements, `gpd_analysis.py` computes a continuous floating-point Euclidean distance map (`cv2.distanceTransform` with `DIST_L2` and `DIST_MASK_PRECISE`). This preserves subtle sub-pixel threshold shifts caused by axial length correction.
 
 2. **Modified Bennett–Littmann Magnification Correction**
-   Retinal magnification depends on each eye's axial length ($\text{AL}$, in mm). The scaling factor $f$ is computed as:
+   Retinal magnification depends on each eye's axial length ($\text{AL}$, in mm). The scaling factor $f$ relates true retinal size $t$ to image size $s$ via $t = f \cdot s$:
    $$p = 0.01306 \times (\text{AL} - 1.82), \qquad f = p \times q \quad (q = 3.38)$$
-   Both the anatomical region diameters ($1.5\text{ mm}$ and $2.5\text{ mm}$) and the distance thresholds ($20\text{ }\mu\text{m}$, $30\text{ }\mu\text{m}$, $40\text{ }\mu\text{m}$) are scaled by $f$, enabling direct comparison between **Uncorrected** and **Corrected** GPD ($\Delta = \text{GPD}_{\text{corr}} - \text{GPD}_{\text{uncorr}}$).
+   To convert fixed true retinal dimensions ($1.5\text{ mm}$ / $2.5\text{ mm}$ diameters and $20, 30, 40\text{ }\mu\text{m}$ thresholds) into image pixels, each dimension is **divided** by $f$ ($s_{\text{px}} = (t_{\text{mm}} / f) \times \text{PX\_PER\_MM}$), enabling direct comparison between **Uncorrected** and **Corrected** GPD ($\Delta = \text{GPD}_{\text{corr}} - \text{GPD}_{\text{uncorr}}$).
 
 3. **Multi-Layer & Multi-Region Quantification**
    - **Layers:** Superficial Capillary Plexus (`SCP`, layer 1) and Deep Capillary Plexus (`DCP`, layer 2)
-   - **Regions:** `foveal` ($\le 1.5\text{ mm}$ excluding FAZ), `parafoveal` ($1.5\text{–}2.5\text{ mm}$ annulus), and `total` ($\le 2.5\text{ mm}$ excluding FAZ)
+   - **Regions:** `foveal` ($\le 1.5\text{ mm}$ excluding FAZ) and `parafoveal` ($1.5\text{–}2.5\text{ mm}$ annulus, excluding FAZ)
    - **Image Specification:** $320 \times 320\text{ px}$ ($3.0 \times 3.0\text{ mm}$, nominal $106.67\text{ px/mm}$)
 
 ---

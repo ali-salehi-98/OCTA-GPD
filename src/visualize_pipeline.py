@@ -8,7 +8,7 @@ Row 1 : Scenario 2  - Bennett-Littmann (circles and expansion both scaled by f)
 Columns (pipeline steps):
     1. Binary vessel image
     2. FAZ removed + FAZ centroid
-    3. Circles + regions (foveal / parafoveal / total)
+    3. Circles + regions (foveal / parafoveal)
     4. Vessel expansion
     5. Gap map (non-covered pixels inside each region)
     6. GPD values
@@ -18,7 +18,6 @@ GPD definition used here:
     gap pixel = region pixel not covered by the expanded vessels
     foveal      = inside the 1.5 mm circle, outside FAZ
     parafoveal  = between the 1.5 mm and 2.5 mm circles
-    total       = inside the 2.5 mm circle, outside FAZ
 
 Place in  octa-gpd/src   ->  output in  octa-gpd/outputs/
 """
@@ -170,7 +169,7 @@ def run_scenario(vessel, faz, r1_px, r2_px, exp_px):
         dilated=dilated, gap=gap, d1=d1, d2=d2,
         reg_fov=reg_fov, reg_para=reg_para, reg_total=reg_total,
         r1=r1_px, r2=r2_px, exp=exp_px,
-        gpd=dict(foveal=gpd(reg_fov), parafoveal=gpd(reg_para), total=gpd(reg_total)),
+        gpd=dict(foveal=gpd(reg_fov), parafoveal=gpd(reg_para)),
     )
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -261,11 +260,11 @@ def main():
                       (D1_MM / 2) * PX_PER_MM,
                       (D2_MM / 2) * PX_PER_MM,
                       (EXPAND_UM / 1000) * PX_PER_MM)
-    # Scenario 2: Bennett-Littmann (diameters and expansion scaled)
+    # Scenario 2: Bennett-Littmann (image_size = true_size / f)
     s2 = run_scenario(vessel, faz,
-                      (D1_MM / 2) * f * PX_PER_MM,
-                      (D2_MM / 2) * f * PX_PER_MM,
-                      (EXPAND_UM / 1000) * f * PX_PER_MM)
+                      (D1_MM / 2) / f * PX_PER_MM,
+                      (D2_MM / 2) / f * PX_PER_MM,
+                      (EXPAND_UM / 1000) / f * PX_PER_MM)
 
     rows = [
         ("Scenario 1\nFixed 30 µm", s1, 1.0),
@@ -292,8 +291,7 @@ def main():
                 ax.set_facecolor("#161616")
                 g = r["gpd"]
                 lines = [("Foveal", g["foveal"], "#ffe600"),
-                         ("Parafoveal", g["parafoveal"], "#dc2800"),
-                         ("Total", g["total"], "#ffffff")]
+                         ("Parafoveal", g["parafoveal"], "#dc2800")]
                 ax.text(0.5, 0.88, f"GPD (%)", ha="center", va="center",
                         color="#bbbbbb", fontsize=11, fontfamily="monospace",
                         transform=ax.transAxes)

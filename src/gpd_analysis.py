@@ -1,7 +1,7 @@
 """
 OCTA GPD Analysis Script  — v2  (Distance-Transform Method)
 ============================================================
-ساختار CSV خروجی — برای هر بیمار 6 سطر (2 لایه × 3 ناحیه):
+ساختار CSV خروجی — برای هر بیمار 4 سطر (2 لایه × 2 ناحیه):
 
   ID | OD-OS | AL | Layer | Region   | GPD_corr_20um | GPD_uncorr_20um | Delta_20um | ...30um... | ...40um...
 
@@ -49,8 +49,8 @@ DEVICE_MAG = 3.38   # بزرگ‌نمایی دستگاه
 
 THRESHOLDS_UM = [20, 30, 40]   # آستانه‌های فاصله رگ (میکرون)
 
-REGIONS      = ["foveal", "parafoveal", "total"]
-REGION_LABEL = {"foveal": "foval", "parafoveal": "prefoval", "total": "tottal"}
+REGIONS      = ["foveal", "parafoveal"]
+REGION_LABEL = {"foveal": "foval", "parafoveal": "prefoval"}
 LAYER_LABEL  = {1: "scp", 2: "dcp"}
 
 
@@ -63,8 +63,8 @@ def bennett_scale(al_mm: float) -> float:
         f = p × q          (q = device_mag = 3.38)
 
     مقدار بازگشتی f:
-      • چشم کوتاه (AL < 23.8 mm): f < 1  → threshold تصحیح‌شده کوچک‌تر
-      • چشم بلند  (AL > 23.8 mm): f > 1  → threshold تصحیح‌شده بزرگ‌تر
+      • چشم کوتاه (AL < 24.47 mm): f < 1 → تقسیم بر f → اندازه پیکسلی تصحیح‌شده بزرگ‌تر
+      • چشم بلند  (AL > 24.47 mm): f > 1 → تقسیم بر f → اندازه پیکسلی تصحیح‌شده کوچک‌تر
     """
     p = 0.01306 * (al_mm - 1.82)
     if p <= 0:
@@ -184,10 +184,10 @@ def process_layer(folder: Path, layer: int, al: float):
     m_in_u  = circle_mask(shape, cx, cy, r_in_u)
     m_out_u = circle_mask(shape, cx, cy, r_out_u)
 
-    # Corrected (Bennett-Littmann)
+    # Corrected (Bennett-Littmann: true_size = f * image_size => image_size = true_size / f)
     sf      = bennett_scale(al)
-    r_in_c  = (INNER_D_MM / 2.0) * sf * PX_PER_MM
-    r_out_c = (OUTER_D_MM / 2.0) * sf * PX_PER_MM
+    r_in_c  = (INNER_D_MM / 2.0) / sf * PX_PER_MM
+    r_out_c = (OUTER_D_MM / 2.0) / sf * PX_PER_MM
     m_in_c  = circle_mask(shape, cx, cy, r_in_c)
     m_out_c = circle_mask(shape, cx, cy, r_out_c)
 
@@ -195,12 +195,10 @@ def process_layer(folder: Path, layer: int, al: float):
     reg_u = {
         "foveal"    : (m_in_u.astype(bool)  & not_faz.astype(bool)).astype(np.uint8),
         "parafoveal": (m_out_u.astype(bool) & ~m_in_u.astype(bool)).astype(np.uint8),
-        "total"     : (m_out_u.astype(bool) & not_faz.astype(bool)).astype(np.uint8),
     }
     reg_c = {
         "foveal"    : (m_in_c.astype(bool)  & not_faz.astype(bool)).astype(np.uint8),
         "parafoveal": (m_out_c.astype(bool) & ~m_in_c.astype(bool)).astype(np.uint8),
-        "total"     : (m_out_c.astype(bool) & not_faz.astype(bool)).astype(np.uint8),
     }
 
     # ── محاسبه GPD ────────────────────────────────────────────────────────────
@@ -209,7 +207,7 @@ def process_layer(folder: Path, layer: int, al: float):
 
     for t in THRESHOLDS_UM:
         thr_u = (t / 1000.0) * PX_PER_MM          # threshold اسمی (px, float)
-        thr_c = (t / 1000.0) * sf * PX_PER_MM      # threshold تصحیح‌شده (px, float)
+        thr_c = (t / 1000.0) / sf * PX_PER_MM      # threshold تصحیح‌شده (px, float)
 
         uncorr[t] = {r: compute_gpd_dt(dist, thr_u, reg_u[r]) for r in REGIONS}
         corr[t]   = {r: compute_gpd_dt(dist, thr_c, reg_c[r]) for r in REGIONS}

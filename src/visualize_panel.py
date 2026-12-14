@@ -228,7 +228,7 @@ def build_gap_panel(vessel, faz, axial_length_mm):
     r2_px = (FIXED_D2_MM / 2) * PX_PER_MM
     r1_px = (FIXED_D1_MM / 2) * PX_PER_MM
     exp_fix_px = (FIXED_EXPAND_UM / 1000.0) * PX_PER_MM
-    exp_bl_px = (FIXED_EXPAND_UM / 1000.0) * bennett_scale(axial_length_mm) * PX_PER_MM
+    exp_bl_px = (FIXED_EXPAND_UM / 1000.0) / bennett_scale(axial_length_mm) * PX_PER_MM
 
     cx, cy = faz_centroid(faz)
     vessel_clean = vessel.copy()

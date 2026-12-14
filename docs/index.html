@@ -239,7 +239,7 @@
           <strong>Gap Per Density (GPD)</strong> quantifies retinal capillary non-perfusion in Optical Coherence Tomography Angiography (OCTA) by measuring the proportion of inter-capillary pixels located farther than a physical distance threshold from the nearest segmented vessel. Conventional morphological dilation rounds pixel radii to integers, which masks subtle magnification differences caused by individual variations in ocular <strong>Axial Length (AL)</strong>.
         </p>
         <p>
-          This toolkit implements an <strong>exact Euclidean Distance Transform</strong> pipeline paired with <strong>Modified Bennett–Littmann</strong> scaling across both Superficial (SCP) and Deep (DCP) Capillary Plexuses, enabling sub-pixel-accurate comparison between uncorrected and axial-length-corrected GPD across foveal, parafoveal, and total macular regions.
+          This toolkit implements an <strong>exact Euclidean Distance Transform</strong> pipeline paired with <strong>Modified Bennett–Littmann</strong> scaling across both Superficial (SCP) and Deep (DCP) Capillary Plexuses, enabling sub-pixel-accurate comparison between uncorrected and axial-length-corrected GPD across foveal and parafoveal macular regions.
         </p>
       </div>
     </section>
@@ -332,9 +332,9 @@
         <div class="card metric-box">
           <h3>Modified Bennett–Littmann Scaling</h3>
           <p>
-            For each eye with axial length <strong>AL</strong> (mm) and device magnification <strong>q = 3.38</strong>, the retinal scaling factor <strong>f</strong> adjusts both region diameters and distance thresholds (20, 30, 40 &micro;m):
+            For each eye with axial length <strong>AL</strong> (mm) and device magnification <strong>q = 3.38</strong>, the retinal scaling factor <strong>f</strong> relates true retinal size to image size (<em>t = f &middot; s</em>), so fixed physical region diameters and distance thresholds (20, 30, 40 &micro;m) are divided by <strong>f</strong> when converting to image pixels:
           </p>
-          <div class="formula">p = 0.01306 &times; (AL &minus; 1.82)<br />f = p &times; 3.38<br />threshold_corr_px = threshold_mm &times; f &times; (320 / 3.0)</div>
+          <div class="formula">p = 0.01306 &times; (AL &minus; 1.82)<br />f = p &times; 3.38<br />threshold_corr_px = (threshold_mm / f) &times; (320 / 3.0)</div>
         </div>
       </div>
     </section>
