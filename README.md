@@ -6,7 +6,17 @@
 
 Quantitative analysis and visualization toolkit for computing **Gap Per Density (GPD)** in **Optical Coherence Tomography Angiography (OCTA)** images using an **exact Euclidean Distance Transform** and **Modified Bennett–Littmann axial length magnification correction**.
 
-> **Data Privacy Notice:** This repository contains **analysis and visualization code only**. Clinical OCTA images and patient data are excluded and are not publicly distributed.
+> **Data Privacy Notice:** This repository contains **analysis and visualization code only**. Clinical OCTA datasets and patient identifiers are excluded and are not publicly distributed; only de-identified representative output figures are shown below.
+
+---
+
+## Representative Outputs
+
+### Pipeline Comparison (Uncorrected vs. Bennett–Littmann)
+![Pipeline Comparison](docs/assets/pipeline_comparison_sample.jpg)
+
+### Multi-Group Circular Panel (Control / NoDR / NPDR — SCP & DCP)
+![Circular Panel](docs/assets/panel_3x6_sample.jpg)
 
 ---
 

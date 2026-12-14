@@ -17,6 +17,9 @@ outputs/
 *.png
 *.jpg
 *.jpeg
+!docs/assets/
+!docs/assets/*.jpg
+!docs/assets/*.png
 *.csv
 *.xlsx
 *.xls
